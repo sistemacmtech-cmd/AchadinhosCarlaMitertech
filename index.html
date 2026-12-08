@@ -127,12 +127,16 @@
       transform: translateY(-1px);
     }
 
-    .icon-link.wpp {
+    .icon-link.wpp-only {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
       background: rgba(37, 211, 102, 0.16);
       border-color: rgba(37, 211, 102, 0.5);
     }
 
-    .icon-link.wpp:hover {
+    .icon-link.wpp-only:hover {
       background: var(--whatsapp-green);
       color: #02091c;
     }
@@ -387,7 +391,7 @@
       cursor: pointer;
     }
 
-    /* BOTÃO FLUTUANTE WHATSAPP */
+    /* BOTÃO FLUTUANTE WHATSAPP (SOMENTE ÍCONE) */
     .wpp-float {
       position: fixed;
       bottom: 18px;
@@ -425,6 +429,10 @@
       font-size: 0.8rem;
       border-top: 1px solid rgba(0, 216, 255, 0.15);
       margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
     .catalog-footer a {
@@ -433,7 +441,24 @@
       font-weight: 700;
     }
 
-    /* MODAL DE CADASTRO DO PRODUTO */
+    .terms-trigger {
+      background: none;
+      border: 1px solid var(--border-glow);
+      color: var(--cyan-neon);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .terms-trigger:hover {
+      background: var(--cyan-neon);
+      color: #02091c;
+    }
+
+    /* MODAL DE CADASTRO DO PRODUTO E TERMOS */
     .modal-bg {
       display: none;
       position: fixed;
@@ -537,15 +562,26 @@
       cursor: pointer;
     }
 
+    .terms-text {
+      color: var(--text-gray);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .terms-text strong {
+      color: var(--text-white);
+    }
+
     @media (max-width: 580px) {
       .catalog-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
       }
-      .icon-link span {
+      .icon-link.ig span {
         display: none;
       }
-      .icon-link {
+      .icon-link.ig {
         padding: 9px;
       }
     }
@@ -560,25 +596,24 @@
         <div class="store-logo-icon">🛍️</div>
         <div class="store-title-box">
           <h1>Achadinhos <span>Carlamitertech</span></h1>
-          <p>Catálogo Oficial de Ofertas • 50 Achadinhos</p>
+          <p>Catálogo Oficial de Ofertas</p>
         </div>
       </div>
 
       <div class="header-socials">
         <!-- INSTAGRAM @carlamitertech -->
-        <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener" class="icon-link" title="Instagram @carlamitertech">
+        <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener" class="icon-link ig" title="Instagram @carlamitertech">
           <svg viewBox="0 0 24 24">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
           <span>@carlamitertech</span>
         </a>
 
-        <!-- WHATSAPP 31975644571 -->
-        <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20Achadinhos%20Carlamitertech." target="_blank" rel="noopener" class="icon-link wpp" title="WhatsApp 31 97564-4571">
+        <!-- WHATSAPP SOMENTE ÍCONE -->
+        <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20Achadinhos%20Carlamitertech." target="_blank" rel="noopener" class="icon-link wpp-only" aria-label="WhatsApp" title="WhatsApp">
           <svg viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
           </svg>
-          <span>31 97564-4571</span>
         </a>
 
         <button id="installBtn" class="icon-link" style="display:none; cursor:pointer;">
@@ -596,9 +631,7 @@
       </div>
       <div class="toolbar-btns">
         <button class="tool-btn active" id="filterAll" onclick="changeFilter('all')">Todos (50)</button>
-        <button class="tool-btn" id="filterActive" onclick="changeFilter('active')">Cadastrados</button>
         <button class="tool-btn active" id="toggleEditBtn" onclick="toggleEdit()">✏️ Editar: ON</button>
-        <button class="tool-btn" onclick="downloadBackup()">💾 Backup</button>
       </div>
     </div>
 
@@ -609,14 +642,15 @@
   <footer class="catalog-footer">
     <p>
       <strong>Achadinhos Carlamitertech</strong> • Siga no Instagram 
-      <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener">@carlamitertech</a> 
-      • Dúvidas no WhatsApp 
-      <a href="https://wa.me/5531975644571" target="_blank" rel="noopener">(31) 97564-4571</a>
+      <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener">@carlamitertech</a>
     </p>
+    <button type="button" class="terms-trigger" onclick="openTermsModal()">
+      Termos de Uso e Direitos • Carlamitertech
+    </button>
   </footer>
 
-  <!-- BOTÃO FLUTUANTE WHATSAPP -->
-  <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Quero%20saber%20sobre%20um%20produto%20do%20cat%C3%A1logo%20Achadinhos%20Carlamitertech." target="_blank" rel="noopener" class="wpp-float" title="WhatsApp 31 97564-4571">
+  <!-- BOTÃO FLUTUANTE WHATSAPP (SOMENTE ÍCONE) -->
+  <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Quero%20saber%20sobre%20um%20produto%20do%20cat%C3%A1logo%20Achadinhos%20Carlamitertech." target="_blank" rel="noopener" class="wpp-float" aria-label="WhatsApp" title="WhatsApp">
     <svg viewBox="0 0 24 24">
       <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
     </svg>
@@ -670,6 +704,24 @@
     </div>
   </div>
 
+  <!-- MODAL DE TERMOS -->
+  <div class="modal-bg" id="termsModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>Termos do Catálogo</h2>
+        <button class="modal-close" onclick="closeTermsModal()">&times;</button>
+      </div>
+      <div class="terms-text">
+        <p>Este catálogo foi criado por <strong>Carlamitertech</strong>.</p>
+        <br>
+        <p><strong>Não é permitido cópias do app</strong>, nem a reprodução, clonagem, redistribuição ou uso não autorizado de sua estrutura, código ou identidade visual sem permissão expressa da criadora.</p>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn-primary" onclick="closeTermsModal()">Entendi</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const TOTAL_ITEMS = 50;
     const DB_KEY = 'achadinhos_carlamitertech_catalog_v2';
@@ -697,8 +749,6 @@
       items.forEach((prod, idx) => {
         const code = String(prod.num).padStart(2, '0');
         const hasContent = Boolean(prod.name || prod.img || prod.url);
-
-        if (filterMode === 'active' && !hasContent) return;
 
         if (term) {
           const match =
@@ -761,6 +811,14 @@
       document.getElementById('productModal').classList.remove('active');
     }
 
+    function openTermsModal() {
+      document.getElementById('termsModal').classList.add('active');
+    }
+
+    function closeTermsModal() {
+      document.getElementById('termsModal').classList.remove('active');
+    }
+
     function processFile(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -812,7 +870,7 @@
     function toggleEdit() {
       isEditMode = !isEditMode;
       const btn = document.getElementById('toggleEditBtn');
-      btn.innerText = isEditMode ? '✏️ Editar: ON' : '👁️ Modo Loja';
+      btn.innerText = isEditMode ? '✏️ Editar: ON' : '✏️ Editar: OFF';
       btn.classList.toggle('active', isEditMode);
       renderCatalog();
     }
@@ -820,16 +878,7 @@
     function changeFilter(mode) {
       filterMode = mode;
       document.getElementById('filterAll').classList.toggle('active', mode === 'all');
-      document.getElementById('filterActive').classList.toggle('active', mode === 'active');
       renderCatalog();
-    }
-
-    function downloadBackup() {
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'catalogo-achadinhos-carlamitertech.json';
-      a.click();
     }
 
     document.getElementById('searchInput').addEventListener('input', renderCatalog);
