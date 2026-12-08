@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Carlamitertech - Portfólio, Serviços & Produtos</title>
+
+<!-- SCRIPT DE VERIFICAÇÃO E ANÚNCIOS DO GOOGLE ADSENSE -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2941217546237733"
+     crossorigin="anonymous"></script>
+
+<!-- META TAG DE CONTA DO ADSENSE -->
+<meta name="google-adsense-account" content="ca-pub-2941217546237733">
+
+<!-- METATAGS DE INDEXAÇÃO PARA BUSCA NO GOOGLE -->
+<meta name="description" content="Carla Miter Tech - Soluções computacionais, desenvolvimento web, sistemas sob medida, planilhas e assessoria para abertura de MEI.">
+<meta name="robots" content="index, follow">
+
+<!-- Fontes do Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Variáveis de Tema Customizáveis */
+    :root {
+        --bg-main: transparent;
+        --bg-section-alt: rgba(3, 1, 1, 0.6);
+        --bg-card: rgba(20, 20, 20, 0.75);
+        --accent-color: #ffffff;
+        --accent-text: #000000;
+        --text-primary: #f3f3f3;
+        --text-muted: #d0d0d0;
+        --border-color: rgba(255, 255, 255, 0.15);
+        --cyber-cyan: #00f0ff;
+    }
+
+    /* Estilos Gerais */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-image: url('fundo.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-color: #0a0a0a;
+        color: var(--text-primary);
+        letter-spacing: 0.2px;
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Cabeçalho */
+    header {
+        background-color: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-color);
+        padding: 18px 8%;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: var(--text-primary);
+        text-transform: uppercase;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: #e0e0e0;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+        color: var(--text-primary);
+    }
+
+    .nav-insta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-insta:hover {
+        background: var(--accent-color);
+        color: var(--accent-text) !important;
+        border-color: var(--accent-color);
+    }
+
+    /* Seções Gerais */
+    section {
+        padding: 120px 8% 80px 8%;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        backdrop-filter: blur(3px);
+    }
+
+    .hero {
+        border-bottom: 1px solid var(--border-color);
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-content-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .profile-photo-container {
+        flex-shrink: 0;
+    }
+
+    .profile-photo-container img {
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-text-content {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .hero-tag {
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        color: #d1d1d1;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-primary);
+        line-height: 1.2;
+    }
+
+    .hero h2 {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        font-weight: 300;
+    }
+
+    .tech-vision {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-left: 3px solid #000000;
+        padding: 20px 24px;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 40px;
+    }
+
+    .tech-vision p {
+        color: #1a1a1a;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+    }
+
+    .section-subtitle {
+        color: #d0d0d0;
+        margin-bottom: 40px;
+        font-size: 0.95rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .skill-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 24px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(8px);
+    }
+
+    .skill-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .skill-card h4 {
+        color: var(--text-primary);
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .skill-card p {
+        color: #e0e0e0;
+        font-size: 0.92rem;
+    }
+
+    /* Seção Mídia & Destaques */
+    .media-section {
+        background-color: var(--bg-section-alt);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .media-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+    }
+
+    .media-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        backdrop-filter: blur(8px);
+    }
+
+    .media-container {
+        width: 100%;
+        height: 220px;
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .media-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .media-info {
+        padding: 16px 20px;
+    }
+
+    .media-info h4 {
+        color: var(--text-primary);
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+    }
+
+    .media-info p {
+        color: #cccccc;
+        font-size: 0.85rem;
+    }
+
+    /* Seção de Produtos Digitais */
+    .products-section {
+        background-color: rgba(0, 0, 0, 0.3);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 28px;
+    }
+
+    .product-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(8px);
+    }
+
+    .product-card:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: translateY(-5px);
+    }
+
+    .product-image-container {
+        width: 100%;
+        height: 220px;
+        background-color: #000;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+    .product-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-badge {
+        align-self: flex-start;
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--text-primary);
+        font-size: 0.75rem;
+        padding: 4px 12px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .product-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+    }
+
+    .product-card p {
+        color: #d0d0d0;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .product-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 20px;
+    }
+
+    .btn-buy-product {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background-color: var(--accent-color);
+        color: var(--accent-text);
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-buy-product:hover {
+        opacity: 0.9;
+    }
+
+    /* Seção de Serviços */
+    .services-section {
+        background-color: var(--bg-section-alt);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 28px;
+    }
+
+    .service-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 35px 30px;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        backdrop-filter: blur(8px);
+    }
+
+    .service-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+        color: var(--text-primary);
+    }
+
+    .service-card p {
+        color: var(--text-muted);
+        margin-bottom: 25px;
+        font-size: 0.9rem;
+    }
+
+    .service-price {
+        font-size: 1.7rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .payment-methods {
+        font-size: 0.8rem;
+        color: #bbbbbb;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .payment-link {
+        color: var(--text-primary);
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: underline;
+        transition: color 0.3s ease;
+    }
+
+    .payment-link:hover {
+        color: #cccccc;
+    }
+
+    .btn-pay {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background-color: var(--accent-color);
+        color: var(--accent-text);
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-pay:hover {
+        opacity: 0.9;
+    }
+
+    /* Seção Contato */
+    .contact-section {
+        background-color: rgba(0, 0, 0, 0.4);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .contact-item {
+        background-color: rgba(240, 240, 240, 0.9);
+        border: 1px solid #d0d0d0;
+        padding: 25px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-item span {
+        font-size: 0.75rem;
+        color: #444444;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+    }
+
+    .contact-item a {
+        font-size: 1.1rem;
+        color: #111111;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .contact-item a:hover {
+        color: #444444;
+        text-decoration: underline;
+    }
+
+    /* Seção Institucional */
+    .inst-section {
+        background-color: var(--bg-section-alt);
+        border-top: 1px solid var(--border-color);
+    }
+
+    .inst-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+    .inst-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 30px;
+        border-radius: 12px;
+        backdrop-filter: blur(8px);
+    }
+
+    .inst-card h4 {
+        color: var(--text-primary);
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .inst-card p {
+        color: #cccccc;
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+
+    /* Modais */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(5px);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background-color: #141414;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 30px;
+        border-radius: 16px;
+        max-width: 550px;
+        width: 90%;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .modal-content h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--text-primary);
+    }
+
+    .modal-content p {
+        color: #cccccc;
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+    }
+
+    .pix-key-box {
+        background-color: #0a0a0a;
+        border: 1px dashed rgba(255, 255, 255, 0.3);
+        padding: 12px;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 1.05rem;
+        color: var(--text-primary);
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .btn-copy {
+        background-color: var(--accent-color);
+        color: var(--accent-text);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        display: block;
+        margin: 10px auto 0 auto;
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        color: #888888;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Rodapé */
+    footer {
+        padding: 40px 8% 25px 8%;
+        background-color: rgba(5, 5, 5, 0.95);
+        border-top: 1px solid var(--border-color);
+        color: #aaaaaa;
+        font-size: 0.85rem;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .footer-links a {
+        color: #cccccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: var(--text-primary);
+    }
+
+    .footer-copy {
+        text-align: center;
+        color: #888888;
+        font-size: 0.8rem;
+    }
+
+    /* ======================================================
+       ESTILOS DA ASSISTENTE VIRTUAL ESPECIALISTA EM TI (CHAT INTERATIVO)
+       ====================================================== */
+    #bot-container {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    /* Botão Flutuante Com Foto */
+    .bot-launcher {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #0d0d15;
+        border: 2px solid var(--cyber-cyan);
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.5), inset 0 0 12px rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bot-launcher img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .bot-launcher:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 35px rgba(0, 240, 255, 0.85);
+    }
+
+    .bot-launcher-badge {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 16px;
+        height: 16px;
+        background-color: #00ff66;
+        border-radius: 50%;
+        border: 2px solid #000;
+        box-shadow: 0 0 10px #00ff66;
+        z-index: 2;
+    }
+
+    /* Card da Assistente */
+    .bot-card {
+        display: none;
+        width: 380px;
+        max-width: calc(100vw - 30px);
+        background: linear-gradient(165deg, rgba(16, 22, 34, 0.96) 0%, rgba(8, 12, 20, 0.98) 100%);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        border-radius: 24px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 240, 255, 0.25);
+        flex-direction: column;
+        overflow: hidden;
+        margin-bottom: 15px;
+        animation: botSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes botSlideUp {
+        from { opacity: 0; transform: translateY(25px) scale(0.92); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Cabeçalho */
+    .bot-header {
+        background: linear-gradient(90deg, rgba(25, 40, 65, 0.95), rgba(12, 20, 35, 0.98));
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bot-title-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .bot-status-dot {
+        width: 9px;
+        height: 9px;
+        background-color: #00ff66;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #00ff66;
+    }
+
+    .bot-title-text h4 {
+        font-size: 1rem;
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .bot-title-text span {
+        font-size: 0.74rem;
+        color: var(--cyber-cyan);
+        display: block;
+        font-weight: 500;
+    }
+
+    .bot-close-btn {
+        background: none;
+        border: none;
+        color: #8888aa;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .bot-close-btn:hover {
+        color: #ffffff;
+    }
+
+    /* Palco da Foto Real */
+    .bot-avatar-stage {
+        height: 160px;
+        background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.15) 0%, rgba(5, 10, 20, 0.95) 75%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bot-avatar-stage img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--cyber-cyan);
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+    }
+
+    /* Chat / Balão de Resposta */
+    .bot-body {
+        padding: 18px;
+        max-height: 280px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .bot-speech-bubble {
+        background: rgba(26, 40, 65, 0.75);
+        border: 1px solid rgba(0, 240, 255, 0.35);
+        border-radius: 14px 14px 14px 3px;
+        padding: 14px 16px;
+        color: #f5f5f5;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .bot-input-area {
+        padding: 12px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        gap: 8px;
+        background: rgba(10, 14, 22, 0.95);
+    }
+
+    .bot-input-field {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 10px 14px;
+        color: #ffffff;
+        font-size: 0.85rem;
+        outline: none;
+    }
+
+    .bot-input-field:focus {
+        border-color: var(--cyber-cyan);
+    }
+
+    .bot-send-btn {
+        background: var(--cyber-cyan);
+        color: #000;
+        border: none;
+        border-radius: 20px;
+        padding: 0 16px;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+
+    .bot-send-btn:hover {
+        opacity: 0.85;
+    }
+
+    .bot-controls {
+        padding: 8px 18px 14px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 14, 22, 0.95);
+    }
+
+    .bot-voice-toggle {
+        background: rgba(0, 240, 255, 0.15);
+        border: 1px solid var(--cyber-cyan);
+        color: var(--cyber-cyan);
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .bot-voice-toggle.active {
+        background: var(--cyber-cyan);
+        color: #000;
+    }
+</style>
+</head>
+<body>
+
+<!-- Cabeçalho -->
+<header>
+    <div class="logo" id="displayHeaderLogo">Carla Miter Tech</div>
+    <nav>
+        <a href="#perfil">Perfil</a>
+        <a href="#midias">Destaques</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+        <a href="#institucional">Institucional</a>
+
+        <a href="#" target="_blank" class="nav-insta" id="displayNavInstaLink">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <span id="displayNavInsta">@carlamitertech</span>
+        </a>
+    </nav>
+</header>
+
+<!-- Seção Principal / Perfil -->
+<section id="perfil" class="hero">
+    <div class="hero-content-wrapper">
+        <div class="profile-photo-container">
+            <img id="displayProfilePhoto" src="" alt="Carla Miter">
+        </div>
+        <div class="hero-text-content">
+            <div class="hero-tag">Desenvolvimento & Tecnologia</div>
+            <h1 id="displayHeroTitle">Carla Miter Tech</h1>
+            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Contadora Parceira & Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.</h2>
+        </div>
+    </div>
+
+    <div class="tech-vision">
+        <p><strong id="displayVisionPrefix">Minha visão como técnica:</strong> <span id="displayVisionText">focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia.</span></p>
+    </div>
+
+    <h3 class="section-title">Tecnologias e Ferramentas</h3>
+    <p class="section-subtitle">Conhecimentos técnicos, serviços digitais e especialidades:</p>
+
+    <div class="skills-grid">
+        <div class="skill-card">
+            <h4>Abertura de MEI</h4>
+            <p>Especialista em Abertura de MEI para autônomos e empreendedores.</p>
+        </div>
+        <div class="skill-card">
+            <h4>Linguagens & Web</h4>
+            <p>HTML5, CSS3, JavaScript.</p>
+        </div>
+        <div class="skill-card">
+            <h4>Ferramentas de Escritório/Produtividade</h4>
+            <p>LibreOffice Calc/Writer, Excel avançado, criação de PDFs interativos.</p>
+        </div>
+        <div class="skill-card">
+            <h4>Hospedagem & Controle de Versão</h4>
+            <p>Git, GitHub, Vercel.</p>
+        </div>
+        <div class="skill-card">
+            <h4>Cartões de Visita Digitais & Links de Bio</h4>
+            <p>Criação e adaptação em PWA/HTML simples. Monte um cartão de visita interativo para celular.</p>
+        </div>
+        <div class="skill-card">
+            <h4>Digitalização de Documentos e Tabelas</h4>
+            <p>Para pessoas e pequenas empresas. Serviço de converter papéis/cadernos/anotações em uma planilha limpa, automatizada com fórmulas e pronta para impressão.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Seção: Mídias & Destaques -->
+<section id="midias" class="media-section">
+    <h2 class="section-title">Galeria & Destaques</h2>
+    <p class="section-subtitle">Confira demonstrações em vídeo, avisos e imagens dos projetos e novidades.</p>
+    <div class="media-grid" id="mediaGrid"></div>
+</section>
+
+<!-- Seção: Produtos Digitais & Soluções Prontas -->
+<section id="produtos" class="products-section">
+    <h2 class="section-title">Produtos & Soluções Prontas</h2>
+    <p class="section-subtitle">Adquira soluções prontas desenvolvidas para otimizar sua rotina e seu negócio.</p>
+    <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- Seção de Serviços -->
+<section id="servicos" class="services-section">
+    <h2 class="section-title">Serviços & Orçamento</h2>
+    <p class="section-subtitle">Entre em contato para solicitar um orçamento personalizado conforme sua necessidade.</p>
+    <div class="services-grid">
+        <div class="service-card">
+            <div>
+                <h3>Desenvolvimento de Sistemas & Soluções Digitais</h3>
+                <p>Desenvolvimento sob medida, criação de cartões interativos, automatização de planilhas e documentação técnica.</p>
+                <div class="service-price">A Combinar</div>
+                <div class="payment-methods">
+                    <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
+                </div>
+            </div>
+            <a href="#" target="_blank" id="displayServiceQuoteBtn" class="btn-pay">Solicitar Orçamento</a>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Contato -->
+<section id="contato" class="contact-section">
+    <h2 class="section-title">Contato</h2>
+    <p class="section-subtitle">Entre em contato ou acompanhe o trabalho pelas redes sociais:</p>
+    <div class="contact-grid">
+        <div class="contact-item">
+            <span>WhatsApp / Telefone</span>
+            <a href="#" id="displayContactPhoneLink"><span id="displayContactPhone">(31) 97564-4571</span></a>
+        </div>
+        <div class="contact-item">
+            <span>E-mail</span>
+            <a href="#" id="displayContactEmailLink"><span id="displayContactEmail">carlamiter038@gmail.com</span></a>
+        </div>
+        <div class="contact-item">
+            <span>Instagram</span>
+            <a href="#" target="_blank" id="displayContactInstaLink"><span id="displayContactInsta">@carlamitertech</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- Seção Institucional -->
+<section id="institucional" class="inst-section">
+    <h2 class="section-title">Institucional</h2>
+    <p class="section-subtitle">Nossos pilares fundamentais, visão de trabalho e compromisso com os clientes.</p>
+    <div class="inst-grid">
+        <div class="inst-card">
+            <h4>Missão</h4>
+            <p>Oferecer suporte tecnológico e soluções digitais acessíveis, ajudando pequenos negócios e autônomos a se estruturarem e crescerem com facilidade.</p>
+        </div>
+        <div class="inst-card">
+            <h4>Visão</h4>
+            <p>Ser referência em soluções computacionais simples, funcionais e humanizadas, unindo tecnologia, design e visão contábil prática.</p>
+        </div>
+        <div class="inst-card">
+            <h4>Valores</h4>
+            <p>Transparência, constante atualização técnica, simplicidade, ética profissional e respeito absoluto aos dados de cada cliente.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MODAIS -->
+<div id="pixModal" class="modal">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close-modal" onclick="closeModal('pixModal')">&times;</span>
+        <h4>Chave PIX</h4>
+        <p style="color: #aaaaaa; font-size: 0.9rem;">Utilize a chave abaixo para pagamentos ou depósitos:</p>
+        <div class="pix-key-box" id="pixKey">carlapemi@outlook.com</div>
+        <button class="btn-copy" onclick="copyPixKey()">Copiar Chave PIX</button>
+    </div>
+</div>
+
+<div id="infoGeneraisModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('infoGeneraisModal')">&times;</span>
+        <h4>Informações Gerais</h4>
+        <p><strong>Atendimento:</strong> Segunda a Sexta, das 08h às 18h.</p>
+        <p><strong>Escopo de Serviços:</strong> Prestação de serviços autônomos de TI, consultoria técnica para sistemas, desenvolvimento de cartões digitais e assessoria na abertura de MEI.</p>
+    </div>
+</div>
+
+<div id="avisoPrivacidadeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('avisoPrivacidadeModal')">&times;</span>
+        <h4>Aviso de Privacidade</h4>
+        <p>Respeitamos a sua privacidade. Todos os dados fornecidos no formulário de contato ou via WhatsApp são utilizados estritamente para a prestação dos serviços solicitados.</p>
+    </div>
+</div>
+
+<div id="canalEticaModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('canalEticaModal')">&times;</span>
+        <h4>Canal de Ética</h4>
+        <p>Para dúvidas éticas ou sugestões referentes aos serviços prestados, envie um e-mail com o assunto <em>"Canal de Ética"</em>.</p>
+    </div>
+</div>
+
+<div id="centralPrivacidadeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('centralPrivacidadeModal')">&times;</span>
+        <h4>Central de Privacidade</h4>
+        <p>Você tem o direito de solicitar a confirmação, o acesso ou a exclusão de seus dados pessoais em nossos registros.</p>
+    </div>
+</div>
+
+<div id="cookiesModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('cookiesModal')">&times;</span>
+        <h4>Preferência de Cookies</h4>
+        <p>Este site utiliza apenas cookies essenciais para o correto funcionamento das navegações da página e modais.</p>
+    </div>
+</div>
+
+<!-- Rodapé -->
+<footer>
+    <div class="footer-links">
+        <a href="javascript:void(0)" onclick="openModal('infoGeneraisModal')">Informações gerais</a>
+        <a href="javascript:void(0)" onclick="openModal('avisoPrivacidadeModal')">Aviso de privacidade</a>
+        <a href="javascript:void(0)" onclick="openModal('centralPrivacidadeModal')">Central de privacidade</a>
+        <a href="javascript:void(0)" onclick="openModal('cookiesModal')">Preferência de cookies</a>
+        <a href="javascript:void(0)" onclick="openModal('canalEticaModal')">Canal de Ética</a>
+    </div>
+    <div class="footer-copy">
+        <p>&copy; <span id="displayFooterName">Carla Miter Tech</span> - Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<!-- ======================================================
+     AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI
+     ====================================================== -->
+<div id="bot-container">
+    <div class="bot-card" id="botCard">
+        <div class="bot-header">
+            <div class="bot-title-group">
+                <div class="bot-status-dot"></div>
+                <div class="bot-title-text">
+                    <h4>Assistente Especialista em TI</h4>
+                    <span>Atendimento Online</span>
+                </div>
+            </div>
+            <button class="bot-close-btn" onclick="toggleBotCard()">&times;</button>
+        </div>
+
+        <!-- Palco da Foto Real -->
+        <div class="bot-avatar-stage">
+            <img id="botAvatarImage" src="1000385669.jpg" alt="Assistente Virtual">
+        </div>
+
+        <!-- Conteúdo do Chat -->
+        <div class="bot-body" id="botBody">
+            <div class="bot-speech-bubble" id="botBubbleText">
+                Olá! Seja bem-vindo(a) à Carlamitertech.<br><br>
+                Como posso chamar você para iniciarmos nosso atendimento?
+            </div>
+        </div>
+
+        <!-- Área de Entrada de Mensagem -->
+        <div class="bot-input-area">
+            <input type="text" id="botUserInput" class="bot-input-field" placeholder="Digite sua resposta aqui..." onkeypress="handleBotKeypress(event)">
+            <button class="bot-send-btn" onclick="processUserResponse()">Enviar</button>
+        </div>
+
+        <!-- Controles -->
+        <div class="bot-controls">
+            <button class="bot-voice-toggle active" id="btnVoiceToggle" onclick="toggleVoice()">
+                🔊 Voz: Ativada
+            </button>
+            <span style="font-size: 0.7rem; color: #888;">Especialista em TI</span>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante -->
+    <div class="bot-launcher" onclick="toggleBotCard()" title="Falar com a Assistente de TI">
+        <div class="bot-launcher-badge"></div>
+        <img id="botLauncherImage" src="1000385669.jpg" alt="Assistente Virtual">
+    </div>
+</div>
+
+<script>
+    /* --- DADOS ESTÁTICOS DO SITE --- */
+    const siteInfo = {
+        name: "Carla Miter Tech",
+        subtitle: "Técnica de Sistemas, Contadora Parceira & Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.",
+        phone: "5531975644571",
+        phoneFormatted: "(31) 97564-4571",
+        email: "carlamiter038@gmail.com",
+        insta: "@carlamitertech",
+        pix: "carlapemi@outlook.com",
+        vision: "focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia.",
+        photo: "Foto.jpg"
+    };
+
+    const mediaList = [
+        {
+            id: 101,
+            title: "Demonstração de Sistemas e PWAs",
+            type: "image",
+            url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            desc: "Soluções de software desenvolvidas para agilizar processos e otimizar rotinas de trabalho."
+        }
+    ];
+
+    const products = [
+        {
+            id: 1,
+            title: "App Web Táxify",
+            category: "App Web",
+            desc: "Aplicativo web voltado para motoristas gerenciarem corridas, despesas e faturamento diário de forma simples e direta no celular.",
+            price: "Clique e adquira"
+        },
+        {
+            id: 2,
+            title: "Agenda Diária [PWA]",
+            category: "Agenda / PWA",
+            desc: "Organização pessoal simples, completa e 100% offline. Módulos interativos de tarefas, calendário, finanças, metas e hábitos no seu celular.",
+            price: "Consulte / Adquira",
+            image: "1000381994.jpg"
+        },
+        {
+            id: 3,
+            title: "Aplicativo de Timbre para Baixista",
+            category: "Áudio / PWA",
+            desc: "Modelador de baixo, DSP engine, afinador, analisador VU & Clip e plataforma de produção e monitoramento ao vivo para baixistas.",
+            price: "Consulte / Adquira",
+            image: "1000382382.jpg"
+        },
+        {
+            id: 4,
+            title: "Organize seu negócio em 7 dias",
+            category: "Curso",
+            desc: "O organize seu negócio em 7 dias é um curso prático e direto.",
+            price: "A partir de R$ 27,90 /Adquira",
+            image: "1796496609799.jpg",
+            link: "https://hotmart.com/pt-br/marketplace/produtos/organize-seu-negocio-em-7-dias/O108811898M"
+        },
+        {
+            id: 5,
+            title: "Plannerpets",
+            category: "plannerpets",
+            desc: "Organização e cuidado.",
+            price: "R$ 29,90 / Adquira",
+            image: "1000386604.jpg",
+            link: "https://pay.hotmart.com/P108668391J"
+        },
+        {
+            id: 6,
+            title: "Hub Adaptador Tipo C 3 em 1",
+            category: "Acessórios / Adaptadores",
+            desc: "Adaptador multifuncional compacto Tipo C com portas para cartão SD, cartão TF/Micro SD e entrada USB para Pendrive/Dispositivos.",
+            price: "Consulte / Adquira",
+            image: "1000386603.jpg"
+        }
+    ];
+
+    function renderSiteInfo() {
+        document.getElementById('pageTitle').innerText = `${siteInfo.name} - Portfólio, Serviços & Produtos`;
+        document.getElementById('displayHeaderLogo').innerText = siteInfo.name;
+        document.getElementById('displayHeroTitle').innerText = siteInfo.name;
+        document.getElementById('displayHeroSubtitle').innerText = siteInfo.subtitle;
+        document.getElementById('displayVisionText').innerText = siteInfo.vision;
+        document.getElementById('displayProfilePhoto').src = siteInfo.photo;
+        document.getElementById('displayContactPhone').innerText = siteInfo.phoneFormatted;
+        document.getElementById('displayContactEmail').innerText = siteInfo.email;
+        document.getElementById('displayContactInsta').innerText = siteInfo.insta;
+        document.getElementById('displayNavInsta').innerText = siteInfo.insta;
+        document.getElementById('displayFooterName').innerText = siteInfo.name;
+        document.getElementById('pixKey').innerText = siteInfo.pix;
+
+        const rawPhone = siteInfo.phone;
+        document.getElementById('displayContactPhoneLink').href = `tel:${rawPhone}`;
+        document.getElementById('displayContactEmailLink').href = `mailto:${siteInfo.email}`;
+ 
+        const cleanInsta = siteInfo.insta.replace('@', '').trim();
+        const instaUrl = `https://www.instagram.com/${cleanInsta}`;
+        document.getElementById('displayContactInstaLink').href = instaUrl;
+        document.getElementById('displayNavInstaLink').href = instaUrl;
+
+        document.getElementById('displayServiceQuoteBtn').href = `https://wa.me/${rawPhone}?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20personalizado.`;
+    }
+
+    function renderMedia() {
+        const grid = document.getElementById('mediaGrid');
+        grid.innerHTML = '';
+
+        if (mediaList.length === 0) {
+            grid.innerHTML = '<p style="color:#888; grid-column: 1/-1;">Nenhuma mídia cadastrada no momento.</p>';
+            return;
+        }
+
+        mediaList.forEach(m => {
+            const card = document.createElement('div');
+            card.className = 'media-card';
+            card.innerHTML = `
+                <div class="media-container"><img src="${m.url}" alt="${m.title}" loading="lazy"></div>
+                <div class="media-info">
+                    <h4>${m.title}</h4>
+                    ${m.desc ? `<p>${m.desc}</p>` : ''}
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = '';
+
+        if (products.length === 0) {
+            grid.innerHTML = '<p style="color:#888; grid-column: 1/-1;">Nenhum produto cadastrado no momento.</p>';
+            return;
+        }
+
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+           
+            let imageHtml = p.image ? `<div class="product-image-container"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>` : '';
+
+            card.innerHTML = `
+                <div>
+                    ${imageHtml}
+                    <span class="product-badge">${p.category}</span>
+                    <h3>${p.title}</h3>
+                    <p>${p.desc}</p>
+                </div>
+                <div>
+                    <div class="product-price">${p.price}</div>
+                    <button class="btn-buy-product" onclick="iniciarCompra(${p.id})">Comprar / Adquirir</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    async function iniciarCompra(productId) {
+        try {
+            const product = products.find(p => p.id === productId);
+            if (product.link) {
+                window.open(product.link, '_blank');
+                return;
+            }
+            const msg = encodeURIComponent(`Olá! Tenho interesse em adquirir o produto: ${product.title} (${product.price}).`);
+            window.open(`https://wa.me/${siteInfo.phone}?text=${msg}`, '_blank');
+        } catch (error) {
+            console.error('Erro ao processar checkout:', error);
+            alert('Não foi possível iniciar o checkout no momento.');
+        }
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function copyPixKey() {
+        const pixKey = document.getElementById('pixKey').innerText;
+        navigator.clipboard.writeText(pixKey).then(() => {
+            alert('Chave PIX copiada para a área de transferência!');
+        }).catch(() => alert('Chave PIX: ' + pixKey));
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) event.target.style.display = "none";
+    }
+
+    /* --- LÓGICA DO AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI --- */
+    let voiceEnabled = true;
+    let botState = 0; // 0: aguardando nome, 1: aguardando empresa, 2: aguardando problema, 3: finalizado
+    let clientData = { name: '', company: '', problem: '' };
+
+    function toggleBotCard() {
+        const card = document.getElementById('botCard');
+        if (card.style.display === 'none' || card.style.display === '') {
+            card.style.display = 'flex';
+            if (botState === 0) {
+                speakText("Olá! Seja bem-vindo à Carlamitertech. Como posso chamar você para iniciarmos nosso atendimento?");
+            }
+        } else {
+            card.style.display = 'none';
+            stopSpeech();
+        }
+    }
+
+    function toggleVoice() {
+        voiceEnabled = !voiceEnabled;
+        const btn = document.getElementById('btnVoiceToggle');
+        if (voiceEnabled) {
+            btn.classList.add('active');
+            btn.innerHTML = '🔊 Voz: Ativada';
+        } else {
+            btn.classList.remove('active');
+            btn.innerHTML = '🔇 Voz: Desativada';
+            stopSpeech();
+        }
+    }
+
+    function handleBotKeypress(event) {
+        if (event.key === 'Enter') {
+            processUserResponse();
+        }
+    }
+
+    function appendMessage(sender, text) {
+        const body = document.getElementById('botBody');
+        const bubble = document.createElement('div');
+        bubble.className = 'bot-speech-bubble';
+        if (sender === 'user') {
+            bubble.style.background = 'rgba(0, 240, 255, 0.15)';
+            bubble.style.borderColor = 'var(--cyber-cyan)';
+            bubble.style.textAlign = 'right';
+        }
+        bubble.innerHTML = text;
+        body.appendChild(bubble);
+        body.scrollTop = body.scrollHeight;
+    }
+
+    function processUserResponse() {
+        const inputField = document.getElementById('botUserInput');
+        const val = inputField.value.trim();
+        if (!val) return;
+
+        appendMessage('user', val);
+        inputField.value = '';
+
+        let responseText = "";
+
+        const lowerVal = val.toLowerCase();
+        if (lowerVal.includes('preço') || lowerVal.includes('quanto custa') || lowerVal.includes('valor') || lowerVal.includes('orçamento')) {
+            responseText = "O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?";
+            appendMessage('bot', responseText);
+            speakText(responseText);
+            return;
+        }
+
+        if (botState === 0) {
+            clientData.name = val;
+            botState = 1;
+            responseText = `Prazer em conhecê-lo(a), ${clientData.name}!<br><br>Qual é o nome da sua empresa ou negócio?`;
+        } else if (botState === 1) {
+            clientData.company = val;
+            botState = 2;
+            responseText = `Perfeito, ${clientData.company}.<br><br>Qual é o problema ou projeto técnico que vocês desejam resolver?`;
+        } else if (botState === 2) {
+            clientData.problem = val;
+            botState = 3;
+            responseText = `Obrigado pelas informações, ${clientData.name}.<br><br>O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?<br><br><a href="https://wa.me/${siteInfo.phone}?text=${encodeURIComponent('Olá, meu nome é ' + clientData.name + ' da empresa ' + clientData.company + '. Gostaria de agendar a consultoria técnica para: ' + clientData.problem)}" target="_blank" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Clique aqui para confirmar no WhatsApp &rsaquo;</a>`;
+        } else {
+            responseText = "Já registramos os seus dados. Para prosseguir com o agendamento da consultoria, clique no link do WhatsApp acima!";
+        }
+
+        appendMessage('bot', responseText);
+        speakText(responseText.replace(/<[^>]*>?/gm, ''));
+    }
+
+    function speakText(text) {
+        stopSpeech();
+        if (!voiceEnabled || !('speechSynthesis' in window)) return;
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        utterance.rate = 1.05;
+        utterance.pitch = 1.15;
+
+        const voices = window.speechSynthesis.getVoices();
+        const ptVoice = voices.find(v => v.lang.includes('pt') && (v.name.includes('Luciana') || v.name.includes('Maria') || v.name.includes('Google') || v.name.includes('Female')));
+        if (ptVoice) utterance.voice = ptVoice;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderSiteInfo();
+        renderMedia();
+        renderProducts();
+    });
+</script>
+</body>
+</html>
