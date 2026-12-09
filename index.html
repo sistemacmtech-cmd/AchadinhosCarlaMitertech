@@ -607,6 +607,7 @@
   <script>
     // =========================================================================
     // LISTA DOS 50 PRODUTOS (CÓDIGO #01 AO #50)
+    // Preencha "img" (foto), "name" (nome), "price" (preço) e "url" (link)
     // =========================================================================
     const PRODUTOS_INICIAIS = [
       // CÓDIGO 01
@@ -667,7 +668,6 @@
     ];
 
     function handleImgError(imgEl, code) {
-      // Tenta variações comuns de nome de arquivo caso esteja com espaço ou maiúscula
       const tried = parseInt(imgEl.dataset.tried || "0", 10);
       const ext = imgEl.src.split('.').pop().split('?')[0];
       const candidates = [
