@@ -300,7 +300,8 @@
     .img-area img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
     }
 
     .empty-slot {
@@ -355,7 +356,7 @@
     }
 
     .item-price {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--cyan-neon);
       margin-top: 4px;
@@ -682,8 +683,8 @@
         </div>
 
         <div class="field">
-          <label>Link da Foto do Produto (URL)</label>
-          <input type="url" id="itemImgUrl" placeholder="https://...">
+          <label>Link ou Nome da Foto (ex: foto-02.jpg ou https://...)</label>
+          <input type="text" id="itemImgUrl" placeholder="foto-02.jpg ou https://...">
         </div>
 
         <div class="field">
@@ -723,19 +724,71 @@
   </div>
 
   <script>
-    const TOTAL_ITEMS = 50;
-    const DB_KEY = 'achadinhos_carlamitertech_catalog_v2';
+    const DB_KEY = 'achadinhos_carlamitertech_catalog_v3';
     let isEditMode = true;
     let filterMode = 'all';
 
-    let items = JSON.parse(localStorage.getItem(DB_KEY)) || Array.from({ length: TOTAL_ITEMS }, (_, i) => ({
-      num: i + 1,
-      name: '',
-      price: '',
-      tag: '',
-      img: '',
-      url: ''
-    }));
+    // =========================================================================
+    // LISTA DOS 50 PRODUTOS (CÓDIGO #01 AO #50)
+    // Basta colar o link/arquivo da foto em "img" e o link de vendas em "url"
+    // =========================================================================
+    const PRODUTOS_INICIAIS = [
+      // CÓDIGO 01 (JÁ CONFIGURADO COM O LIQUIDIFICADOR E SEU LINK)
+      { num: 1,  name: "Liquidificador Britânia Diamante 1100 Turbo 2,6L", price: "4 Velocidades + Pulsar", tag: "Oferta", img: "foto-01.webp", url: "https://meli.la/2wyN5Cx" },
+
+      // CÓDIGO 02 AO 50 (PRONTOS PARA COLOCAR FOTO E LINK)
+      { num: 2,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 3,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 4,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 5,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 6,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 7,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 8,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 9,  name: "", price: "", tag: "", img: "", url: "" },
+      { num: 10, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 11, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 12, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 13, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 14, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 15, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 16, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 17, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 18, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 19, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 20, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 21, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 22, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 23, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 24, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 25, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 26, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 27, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 28, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 29, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 30, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 31, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 32, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 33, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 34, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 35, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 36, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 37, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 38, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 39, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 40, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 41, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 42, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 43, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 44, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 45, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 46, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 47, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 48, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 49, name: "", price: "", tag: "", img: "", url: "" },
+      { num: 50, name: "", price: "", tag: "", img: "", url: "" }
+    ];
+
+    let items = JSON.parse(localStorage.getItem(DB_KEY)) || PRODUTOS_INICIAIS;
 
     function persist() {
       localStorage.setItem(DB_KEY, JSON.stringify(items));
@@ -769,10 +822,14 @@
           <div class="img-area" ${!prod.img && isEditMode ? `onclick="openProductModal(${idx})"` : ''}>
             ${prod.tag ? `<span class="badge-tag">${prod.tag}</span>` : ''}
             ${prod.img
-              ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy">`
+              ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                 <div class="empty-slot" style="display:none;" onclick="openProductModal(${idx})">
+                   <span class="plus">+</span>
+                   <small>Foto #${code}<br>Clique para selecionar imagem</small>
+                 </div>`
               : `<div class="empty-slot">
                   <span class="plus">+</span>
-                  <small>Espaço #${code}<br>${isEditMode ? 'Adicionar foto' : 'Em breve'}</small>
+                  <small>Código #${code}<br>${isEditMode ? 'Adicionar foto' : 'Em breve'}</small>
                 </div>`
             }
           </div>
