@@ -147,7 +147,7 @@
       fill: currentColor;
     }
 
-    /* BARRA DE PESQUISA E FERRAMENTAS */
+    /* BARRA DE PESQUISA E CONTROLES */
     .container {
       max-width: 1240px;
       margin: 0 auto;
@@ -261,30 +261,6 @@
       text-transform: uppercase;
     }
 
-    .btn-edit-card {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid #fff;
-      background: var(--blue-royal);
-      color: #fff;
-      cursor: pointer;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    }
-
-    .btn-edit-card:hover {
-      background: var(--cyan-neon);
-      color: #02091c;
-    }
-
     .img-area {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -308,7 +284,6 @@
       text-align: center;
       padding: 16px;
       color: var(--text-gray);
-      cursor: pointer;
       width: 100%;
       height: 100%;
       display: flex;
@@ -389,7 +364,7 @@
       background: rgba(255, 255, 255, 0.06);
       border-color: rgba(255, 255, 255, 0.18);
       color: var(--text-gray);
-      cursor: pointer;
+      cursor: default;
     }
 
     /* BOTÃO FLUTUANTE WHATSAPP (SOMENTE ÍCONE) */
@@ -459,7 +434,7 @@
       color: #02091c;
     }
 
-    /* MODAL DE CADASTRO DO PRODUTO E TERMOS */
+    /* MODAL DE TERMOS */
     .modal-bg {
       display: none;
       position: fixed;
@@ -509,60 +484,6 @@
       cursor: pointer;
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-gray);
-      margin-bottom: 4px;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-glow);
-      background: #02091c;
-      color: #fff;
-      font-size: 0.88rem;
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--cyan-neon);
-    }
-
-    .modal-btns {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      padding: 11px;
-      border-radius: 10px;
-      border: none;
-      background: var(--cyan-neon);
-      color: #02091c;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #ff5252;
-      background: rgba(255, 82, 82, 0.15);
-      color: #ff8a80;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .terms-text {
       color: var(--text-gray);
       font-size: 0.88rem;
@@ -572,6 +493,17 @@
 
     .terms-text strong {
       color: var(--text-white);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--cyan-neon);
+      color: #02091c;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     @media (max-width: 580px) {
@@ -625,14 +557,13 @@
   </header>
 
   <main class="container">
-    <!-- BUSCA E CONTROLES -->
+    <!-- BUSCA -->
     <div class="toolbar">
       <div class="search-wrap">
         <input type="text" id="searchInput" placeholder="🔍 Pesquisar produto pelo nome, etiqueta ou número (01 a 50)...">
       </div>
       <div class="toolbar-btns">
-        <button class="tool-btn active" id="filterAll" onclick="changeFilter('all')">Todos (50)</button>
-        <button class="tool-btn active" id="toggleEditBtn" onclick="toggleEdit()">✏️ Editar: ON</button>
+        <button class="tool-btn active" id="filterAll">Todos (50)</button>
       </div>
     </div>
 
@@ -657,54 +588,6 @@
     </svg>
   </a>
 
-  <!-- MODAL PARA ADICIONAR/EDITAR PRODUTO -->
-  <div class="modal-bg" id="productModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h2 id="modalHeading">Cadastrar Achadinho #01</h2>
-        <button class="modal-close" onclick="closeProductModal()">&times;</button>
-      </div>
-      <form onsubmit="saveItem(event)">
-        <input type="hidden" id="editIndex">
-
-        <div class="field">
-          <label>Nome do Produto</label>
-          <input type="text" id="itemName" placeholder="Ex: Mini Projetor Portátil HD" required>
-        </div>
-
-        <div class="field">
-          <label>Preço / Oferta (Opcional)</label>
-          <input type="text" id="itemPrice" placeholder="Ex: R$ 89,90">
-        </div>
-
-        <div class="field">
-          <label>Etiqueta Destaque (Opcional)</label>
-          <input type="text" id="itemTag" placeholder="Ex: Oferta, Tech, Casa, Promoção">
-        </div>
-
-        <div class="field">
-          <label>Link ou Nome da Foto (ex: foto-02.jpg ou https://...)</label>
-          <input type="text" id="itemImgUrl" placeholder="foto-02.jpg ou https://...">
-        </div>
-
-        <div class="field">
-          <label>Ou Escolha Foto da Galeria / PC</label>
-          <input type="file" id="itemImgFile" accept="image/*" onchange="processFile(event)">
-        </div>
-
-        <div class="field">
-          <label>Link da Página de Vendas (Direcionamento)</label>
-          <input type="url" id="itemBuyUrl" placeholder="https://..." required>
-        </div>
-
-        <div class="modal-btns">
-          <button type="button" class="btn-danger" onclick="removeItem()">Limpar</button>
-          <button type="submit" class="btn-primary">Salvar no Catálogo</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- MODAL DE TERMOS -->
   <div class="modal-bg" id="termsModal">
     <div class="modal-card">
@@ -717,26 +600,20 @@
         <br>
         <p><strong>Não é permitido cópias do app</strong>, nem a reprodução, clonagem, redistribuição ou uso não autorizado de sua estrutura, código ou identidade visual sem permissão expressa da criadora.</p>
       </div>
-      <div class="modal-btns">
-        <button type="button" class="btn-primary" onclick="closeTermsModal()">Entendi</button>
-      </div>
+      <button type="button" class="btn-primary" onclick="closeTermsModal()">Entendi</button>
     </div>
   </div>
 
   <script>
-    const DB_KEY = 'achadinhos_carlamitertech_catalog_v3';
-    let isEditMode = true;
-    let filterMode = 'all';
-
     // =========================================================================
     // LISTA DOS 50 PRODUTOS (CÓDIGO #01 AO #50)
-    // Basta colar o link/arquivo da foto em "img" e o link de vendas em "url"
+    // Preencha "img" (foto), "name" (nome), "price" (preço) e "url" (link)
     // =========================================================================
     const PRODUTOS_INICIAIS = [
-      // CÓDIGO 01 (JÁ CONFIGURADO COM O LIQUIDIFICADOR E SEU LINK)
+      // CÓDIGO 01
       { num: 1,  name: "Liquidificador Britânia Diamante 1100 Turbo 2,6L", price: "4 Velocidades + Pulsar", tag: "Oferta", img: "foto-01.webp", url: "https://meli.la/2wyN5Cx" },
 
-      // CÓDIGO 02 AO 50 (PRONTOS PARA COLOCAR FOTO E LINK)
+      // CÓDIGO 02 AO 50
       { num: 2,  name: "", price: "", tag: "", img: "", url: "" },
       { num: 3,  name: "", price: "", tag: "", img: "", url: "" },
       { num: 4,  name: "", price: "", tag: "", img: "", url: "" },
@@ -788,18 +665,12 @@
       { num: 50, name: "", price: "", tag: "", img: "", url: "" }
     ];
 
-    let items = JSON.parse(localStorage.getItem(DB_KEY)) || PRODUTOS_INICIAIS;
-
-    function persist() {
-      localStorage.setItem(DB_KEY, JSON.stringify(items));
-    }
-
     function renderCatalog() {
       const container = document.getElementById('catalogGrid');
       const term = document.getElementById('searchInput').value.toLowerCase().trim();
       container.innerHTML = '';
 
-      items.forEach((prod, idx) => {
+      PRODUTOS_INICIAIS.forEach((prod) => {
         const code = String(prod.num).padStart(2, '0');
         const hasContent = Boolean(prod.name || prod.img || prod.url);
 
@@ -817,19 +688,18 @@
 
         card.innerHTML = `
           <span class="badge-num">#${code}</span>
-          ${isEditMode ? `<button class="btn-edit-card" onclick="openProductModal(${idx})" title="Editar Produto #${code}">✏️</button>` : ''}
 
-          <div class="img-area" ${!prod.img && isEditMode ? `onclick="openProductModal(${idx})"` : ''}>
+          <div class="img-area">
             ${prod.tag ? `<span class="badge-tag">${prod.tag}</span>` : ''}
             ${prod.img
               ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                 <div class="empty-slot" style="display:none;" onclick="openProductModal(${idx})">
+                 <div class="empty-slot" style="display:none;">
                    <span class="plus">+</span>
-                   <small>Foto #${code}<br>Clique para selecionar imagem</small>
+                   <small>Foto #${code}<br>Em breve</small>
                  </div>`
               : `<div class="empty-slot">
                   <span class="plus">+</span>
-                  <small>Código #${code}<br>${isEditMode ? 'Adicionar foto' : 'Em breve'}</small>
+                  <small>Código #${code}<br>Em breve</small>
                 </div>`
             }
           </div>
@@ -841,7 +711,7 @@
             </div>
             ${prod.url
               ? `<a href="${prod.url}" target="_blank" rel="noopener" class="cta-link">🛒 Comprar Agora</a>`
-              : `<button class="cta-link empty" onclick="${isEditMode ? `openProductModal(${idx})` : ''}">${isEditMode ? '+ Colocar Link' : 'Sem link'}</button>`
+              : `<span class="cta-link empty">Em breve</span>`
             }
           </div>
         `;
@@ -850,92 +720,12 @@
       });
     }
 
-    function openProductModal(idx) {
-      const prod = items[idx];
-      const code = String(prod.num).padStart(2, '0');
-      document.getElementById('modalHeading').innerText = `Achadinho #${code}`;
-      document.getElementById('editIndex').value = idx;
-      document.getElementById('itemName').value = prod.name || '';
-      document.getElementById('itemPrice').value = prod.price || '';
-      document.getElementById('itemTag').value = prod.tag || '';
-      document.getElementById('itemImgUrl').value = prod.img || '';
-      document.getElementById('itemBuyUrl').value = prod.url || '';
-      document.getElementById('itemImgFile').value = '';
-      document.getElementById('productModal').classList.add('active');
-    }
-
-    function closeProductModal() {
-      document.getElementById('productModal').classList.remove('active');
-    }
-
     function openTermsModal() {
       document.getElementById('termsModal').classList.add('active');
     }
 
     function closeTermsModal() {
       document.getElementById('termsModal').classList.remove('active');
-    }
-
-    function processFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const max = 450;
-          let w = img.width, h = img.height;
-          if (w > h && w > max) { h *= max / w; w = max; }
-          else if (h > max) { w *= max / h; h = max; }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          document.getElementById('itemImgUrl').value = canvas.toDataURL('image/jpeg', 0.8);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveItem(e) {
-      e.preventDefault();
-      const idx = parseInt(document.getElementById('editIndex').value, 10);
-      items[idx] = {
-        num: idx + 1,
-        name: document.getElementById('itemName').value.trim(),
-        price: document.getElementById('itemPrice').value.trim(),
-        tag: document.getElementById('itemTag').value.trim(),
-        img: document.getElementById('itemImgUrl').value.trim(),
-        url: document.getElementById('itemBuyUrl').value.trim()
-      };
-      persist();
-      renderCatalog();
-      closeProductModal();
-    }
-
-    function removeItem() {
-      const idx = parseInt(document.getElementById('editIndex').value, 10);
-      if (confirm('Limpar os dados deste produto?')) {
-        items[idx] = { num: idx + 1, name: '', price: '', tag: '', img: '', url: '' };
-        persist();
-        renderCatalog();
-        closeProductModal();
-      }
-    }
-
-    function toggleEdit() {
-      isEditMode = !isEditMode;
-      const btn = document.getElementById('toggleEditBtn');
-      btn.innerText = isEditMode ? '✏️ Editar: ON' : '✏️ Editar: OFF';
-      btn.classList.toggle('active', isEditMode);
-      renderCatalog();
-    }
-
-    function changeFilter(mode) {
-      filterMode = mode;
-      document.getElementById('filterAll').classList.toggle('active', mode === 'all');
-      renderCatalog();
     }
 
     document.getElementById('searchInput').addEventListener('input', renderCatalog);
