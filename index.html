@@ -607,14 +607,15 @@
   <script>
     // =========================================================================
     // LISTA DOS 50 PRODUTOS (CÓDIGO #01 AO #50)
-    // Preencha "img" (foto), "name" (nome), "price" (preço) e "url" (link)
     // =========================================================================
     const PRODUTOS_INICIAIS = [
       // CÓDIGO 01
       { num: 1,  name: "Liquidificador Britânia Diamante 1100 Turbo 2,6L", price: "4 Velocidades + Pulsar", tag: "Oferta", img: "foto-01.webp", url: "https://meli.la/2wyN5Cx" },
 
-      // CÓDIGO 02 AO 50
-      { num: 2,  name: "Mouse sem fio recarregável", price: "Notbook,Tablet", tag: "Oferta", img: "", url: "https://meli.la/17YpRHG" },
+      // CÓDIGO 02 (MOUSE SEM FIO LED RGB NIXZEN - FOTO: foto-02.png)
+      { num: 2,  name: "Mouse Sem Fio LED RGB Recarregável Nixzen", price: "Ver oferta", tag: "Tech", img: "foto-02.png", url: "" },
+
+      // CÓDIGO 03 AO 50
       { num: 3,  name: "", price: "", tag: "", img: "", url: "" },
       { num: 4,  name: "", price: "", tag: "", img: "", url: "" },
       { num: 5,  name: "", price: "", tag: "", img: "", url: "" },
@@ -665,6 +666,26 @@
       { num: 50, name: "", price: "", tag: "", img: "", url: "" }
     ];
 
+    function handleImgError(imgEl, code) {
+      // Tenta variações comuns de nome de arquivo caso esteja com espaço ou maiúscula
+      const tried = parseInt(imgEl.dataset.tried || "0", 10);
+      const ext = imgEl.src.split('.').pop().split('?')[0];
+      const candidates = [
+        `foto - ${code}.${ext}`,
+        `foto-${code}.${ext.toUpperCase()}`,
+        `Foto-${code}.${ext}`,
+        `foto-${code}.jpg`,
+        `foto-${code}.webp`
+      ];
+      if (tried < candidates.length) {
+        imgEl.dataset.tried = String(tried + 1);
+        imgEl.src = candidates[tried];
+      } else {
+        imgEl.style.display = 'none';
+        imgEl.nextElementSibling.style.display = 'flex';
+      }
+    }
+
     function renderCatalog() {
       const container = document.getElementById('catalogGrid');
       const term = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -692,7 +713,7 @@
           <div class="img-area">
             ${prod.tag ? `<span class="badge-tag">${prod.tag}</span>` : ''}
             ${prod.img
-              ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="handleImgError(this, '${code}')">
                  <div class="empty-slot" style="display:none;">
                    <span class="plus">+</span>
                    <small>Foto #${code}<br>Em breve</small>
@@ -730,7 +751,7 @@
 
     document.getElementById('searchInput').addEventListener('input', renderCatalog);
 
-    // PWA Manifest + Service Worker
+    // PWA Manifest
     const manifest = {
       name: "Achadinhos Carlamitertech",
       short_name: "Achadinhos",
@@ -745,11 +766,6 @@
       }]
     };
     document.getElementById('pwa-manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
-
-    if ('serviceWorker' in navigator) {
-      const sw = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));`;
-      navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
-    }
 
     let promptEvent;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -768,3 +784,4 @@
   </script>
 </body>
 </html>
+
