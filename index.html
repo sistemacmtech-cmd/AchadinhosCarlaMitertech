@@ -245,6 +245,7 @@
       padding: 3px 8px;
       border-radius: 8px;
       z-index: 2;
+      pointer-events: none;
     }
 
     .badge-tag {
@@ -259,6 +260,7 @@
       border-radius: 6px;
       z-index: 2;
       text-transform: uppercase;
+      pointer-events: none;
     }
 
     .img-area {
@@ -273,11 +275,26 @@
       border-bottom: 1px solid rgba(0, 216, 255, 0.2);
     }
 
+    .img-link {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
     .img-area img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       background: #ffffff;
+      transition: transform 0.25s ease;
+    }
+
+    .item-card:hover .img-area img {
+      transform: scale(1.04);
     }
 
     .empty-slot {
@@ -319,6 +336,15 @@
       gap: 10px;
     }
 
+    .title-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .title-link:hover .item-title {
+      color: var(--cyan-neon);
+    }
+
     .item-title {
       font-size: 0.9rem;
       font-weight: 700;
@@ -328,6 +354,7 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      transition: color 0.2s;
     }
 
     .item-price {
@@ -720,27 +747,36 @@
         const card = document.createElement('div');
         card.className = 'item-card';
 
+        const imgContent = prod.img
+          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="handleImgError(this, '${code}')">
+             <div class="empty-slot" style="display:none;">
+               <span class="plus">+</span>
+               <small>Foto #${code}<br>Em breve</small>
+             </div>`
+          : `<div class="empty-slot">
+              <span class="plus">+</span>
+              <small>Código #${code}<br>Em breve</small>
+            </div>`;
+
+        const titleHtml = `<div class="item-title">${prod.name || `Achadinho #${code}`}</div>`;
+
         card.innerHTML = `
           <span class="badge-num">#${code}</span>
 
           <div class="img-area">
             ${prod.tag ? `<span class="badge-tag">${prod.tag}</span>` : ''}
-            ${prod.img
-              ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="handleImgError(this, '${code}')">
-                 <div class="empty-slot" style="display:none;">
-                   <span class="plus">+</span>
-                   <small>Foto #${code}<br>Em breve</small>
-                 </div>`
-              : `<div class="empty-slot">
-                  <span class="plus">+</span>
-                  <small>Código #${code}<br>Em breve</small>
-                </div>`
+            ${prod.url
+              ? `<a href="${prod.url}" target="_blank" rel="noopener" class="img-link" title="Ver ${prod.name}">${imgContent}</a>`
+              : imgContent
             }
           </div>
 
           <div class="card-body">
             <div>
-              <div class="item-title">${prod.name || `Achadinho #${code}`}</div>
+              ${prod.url
+                ? `<a href="${prod.url}" target="_blank" rel="noopener" class="title-link">${titleHtml}</a>`
+                : titleHtml
+              }
               <div class="item-price">${prod.price || (hasContent ? 'Ver oferta' : 'Espaço disponível')}</div>
             </div>
             ${prod.url
