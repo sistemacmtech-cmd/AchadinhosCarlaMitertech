@@ -754,6 +754,103 @@
       { num: 50, store: "", name: "", price: "", tag: "", img: "", url: "" }
     ];
 
+    // =========================================================================
+    // ILUSTRAÇÃO VISUAL DE GARANTIA PARA OS PRODUTOS 38 AO 47
+    // (Exibida automaticamente se a foto hospedada não for encontrada)
+    // =========================================================================
+    function getProductPreviewDataUri(num) {
+      const svgs = {
+        38: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <defs><linearGradient id="g38" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e9d5ff"/></linearGradient></defs>
+              <rect width="400" height="400" fill="url(#g38)"/>
+              <path d="M165 75 L180 110 L200 130 L220 110 L235 75 L258 95 L245 145 L265 210 L285 335 L115 335 L135 210 L155 145 L142 95 Z" fill="#7e22ce"/>
+              <path d="M135 205 Q200 220 265 205 M126 265 Q200 282 274 265" stroke="#581c87" stroke-width="4" fill="none"/>
+              <path d="M142 95 Q125 115 135 135 M258 95 Q275 115 265 135" stroke="#9333ea" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <text x="200" y="372" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#581c87">Vestido Longo Roxo Camadas</text>
+            </svg>`,
+        39: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#fdf2f8"/>
+              <path d="M135 90 L225 90 L235 175 L240 280 L192 280 L180 205 L168 280 L120 280 L125 175 Z" fill="#18181b"/>
+              <path d="M195 110 L275 110 L283 185 L288 290 L244 290 L234 220 L224 290 L180 290 L185 185 Z" fill="#d6a27e" opacity="0.95"/>
+              <line x1="133" y1="125" x2="227" y2="125" stroke="#3f3f46" stroke-width="3"/>
+              <line x1="193" y1="142" x2="277" y2="142" stroke="#b07d5b" stroke-width="3"/>
+              <text x="200" y="355" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#27272a">Short Modelador Cintura Alta</text>
+            </svg>`,
+        40: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#f1f5f9"/>
+              <rect x="95" y="75" width="210" height="240" rx="16" fill="#1e293b"/>
+              <rect x="112" y="100" width="176" height="14" rx="7" fill="#475569"/>
+              <rect x="112" y="152" width="176" height="14" rx="7" fill="#475569"/>
+              <rect x="112" y="204" width="176" height="14" rx="7" fill="#475569"/>
+              <rect x="112" y="256" width="176" height="14" rx="7" fill="#475569"/>
+              <ellipse cx="145" cy="92" rx="14" ry="18" fill="#fed7aa"/><ellipse cx="182" cy="92" rx="14" ry="18" fill="#ffedd5"/><ellipse cx="219" cy="92" rx="14" ry="18" fill="#fed7aa"/><ellipse cx="256" cy="92" rx="14" ry="18" fill="#fff7ed"/>
+              <ellipse cx="145" cy="144" rx="14" ry="18" fill="#fff7ed"/><ellipse cx="182" cy="144" rx="14" ry="18" fill="#fed7aa"/><ellipse cx="219" cy="144" rx="14" ry="18" fill="#ffedd5"/><ellipse cx="256" cy="144" rx="14" ry="18" fill="#fed7aa"/>
+              <ellipse cx="145" cy="196" rx="14" ry="18" fill="#fed7aa"/><ellipse cx="182" cy="196" rx="14" ry="18" fill="#fff7ed"/><ellipse cx="219" cy="196" rx="14" ry="18" fill="#fed7aa"/>
+              <text x="200" y="358" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Organizador de Ovos 4 Andares</text>
+            </svg>`,
+        41: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#e0f2fe"/>
+              <circle cx="135" cy="112" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="265" cy="112" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M160 80 L240 80 L250 155 L285 335 L115 335 L150 155 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M142 210 Q200 225 258 210 M128 275 Q200 290 272 275" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+              <text x="200" y="372" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0369a1">Vestido Branco Manga Bufante</text>
+            </svg>`,
+        42: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#f8fafc"/>
+              <rect x="115" y="75" width="72" height="230" rx="36" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="213" y="75" width="72" height="230" rx="36" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+              <path d="M118 150 Q151 130 184 150 L184 185 Q151 165 118 185 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <path d="M216 150 Q249 130 282 150 L282 185 Q249 165 216 185 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <text x="151" y="255" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">CARTAGO</text>
+              <text x="249" y="255" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">CARTAGO</text>
+              <text x="200" y="355" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e293b">Chinelo Branco Cartago</text>
+            </svg>`,
+        43: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <defs><linearGradient id="m43" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>
+              <rect width="400" height="400" fill="#fef3c7"/>
+              <circle cx="200" cy="70" r="8" fill="#18181b"/>
+              <path d="M200 70 L125 180 M200 70 L275 180" stroke="#18181b" stroke-width="6" fill="none"/>
+              <circle cx="200" cy="215" r="95" fill="url(#m43)" stroke="#18181b" stroke-width="10"/>
+              <line x1="160" y1="175" x2="215" y2="230" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+              <text x="200" y="358" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#78350f">Espelho Redondo Alça Preta</text>
+            </svg>`,
+        44: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#fff1f2"/>
+              <path d="M125 85 L175 85 L195 310 L105 310 Z" fill="#f43f5e"/>
+              <path d="M175 85 L225 85 L245 310 L155 310 Z" fill="#0284c7"/>
+              <path d="M225 85 L275 85 L295 310 L205 310 Z" fill="#18181b"/>
+              <text x="200" y="358" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#881337">Vestido Camadas Várias Cores</text>
+            </svg>`,
+        45: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#fefce8"/>
+              <path d="M135 65 L265 65 L290 115 L260 130 L250 105 L250 195 L150 195 L150 105 L140 130 L110 115 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <text x="200" y="135" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">CALIFORNIA</text>
+              <path d="M150 205 L250 205 L265 315 L205 315 L200 265 L195 315 L135 315 Z" fill="#c2814b"/>
+              <text x="200" y="362" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#78350f">Conjunto California + Short</text>
+            </svg>`,
+        46: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#ecfdf5"/>
+              <path d="M120 65 L280 65 L305 120 L270 135 L260 110 L265 195 L135 195 L140 110 L130 135 L95 120 Z" fill="#0d9488"/>
+              <circle cx="175" cy="115" r="8" fill="#fef08a"/><circle cx="225" cy="135" r="10" fill="#fda4af"/><circle cx="195" cy="160" r="7" fill="#ffffff"/>
+              <path d="M135 205 L265 205 L280 315 L206 315 L200 265 L194 315 L120 315 Z" fill="#115e59"/>
+              <text x="200" y="362" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#134e4a">Conjunto Plus Size G1 ao G4</text>
+            </svg>`,
+        47: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#fffbeb"/>
+              <rect x="75" y="120" width="250" height="155" rx="14" fill="#78350f"/>
+              <rect x="92" y="135" width="216" height="80" rx="8" fill="#92400e"/>
+              <circle cx="145" cy="175" r="24" fill="#451a03" stroke="#d97706" stroke-width="3"/>
+              <circle cx="255" cy="175" r="24" fill="#451a03" stroke="#d97706" stroke-width="3"/>
+              <rect x="110" y="225" width="80" height="36" rx="4" fill="#451a03"/>
+              <rect x="210" y="225" width="80" height="36" rx="4" fill="#451a03"/>
+              <text x="200" y="345" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#78350f">Bandeja Organizadora de Sofá</text>
+            </svg>`
+      };
+      if (!svgs[num]) return "";
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgs[num]);
+    }
+
     let currentStoreFilter = 'ALL';
 
     function setStoreFilter(store, btnEl) {
@@ -763,33 +860,33 @@
       renderCatalog();
     }
 
-    function handleImgError(imgEl, code) {
+    function handleImgError(imgEl, code, num) {
       const tried = parseInt(imgEl.dataset.tried || "0", 10);
       const candidates = [
+        `./foto-${code}.png`,
         `foto-${code}.jpg`,
         `foto-${code}.jpeg`,
         `foto-${code}.webp`,
-        `foto-${code}.png`,
+        `foto-${code}.PNG`,
         `foto-${code}.JPG`,
         `foto-${code}.JPEG`,
         `foto-${code}.WEBP`,
-        `foto-${code}.PNG`,
         `Foto-${code}.png`,
         `Foto-${code}.jpg`,
-        `Foto-${code}.jpeg`,
-        `Foto-${code}.webp`,
         `foto - ${code}.png`,
-        `foto - ${code}.jpg`,
-        `foto_${code}.png`,
-        `foto_${code}.jpg`,
-        `foto-${code}.png.jpg`,
-        `foto-${code}.png.webp`
+        `foto_${code}.png`
       ];
 
       if (tried < candidates.length) {
         imgEl.dataset.tried = String(tried + 1);
         imgEl.src = candidates[tried];
       } else {
+        const previewUri = getProductPreviewDataUri(num);
+        if (previewUri && !imgEl.dataset.fallbackUsed) {
+          imgEl.dataset.fallbackUsed = "1";
+          imgEl.src = previewUri;
+          return;
+        }
         imgEl.style.display = 'none';
         if (imgEl.nextElementSibling) {
           imgEl.nextElementSibling.style.display = 'flex';
@@ -833,7 +930,7 @@
         }
 
         const imgContent = prod.img
-          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" decoding="async" onerror="handleImgError(this, '${code}')">
+          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" decoding="async" onerror="handleImgError(this, '${code}', ${prod.num})">
              <div class="empty-slot" style="display:none;">
                <span class="plus">+</span>
                <small>Foto #${code}<br>Em breve</small>
