@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -766,21 +765,35 @@
 
     function handleImgError(imgEl, code) {
       const tried = parseInt(imgEl.dataset.tried || "0", 10);
-      const ext = imgEl.src.split('.').pop().split('?')[0];
       const candidates = [
-        `foto - ${code}.${ext}`,
-        `foto-${code}.${ext.toUpperCase()}`,
-        `Foto-${code}.${ext}`,
         `foto-${code}.jpg`,
+        `foto-${code}.jpeg`,
+        `foto-${code}.webp`,
         `foto-${code}.png`,
-        `foto-${code}.webp`
+        `foto-${code}.JPG`,
+        `foto-${code}.JPEG`,
+        `foto-${code}.WEBP`,
+        `foto-${code}.PNG`,
+        `Foto-${code}.png`,
+        `Foto-${code}.jpg`,
+        `Foto-${code}.jpeg`,
+        `Foto-${code}.webp`,
+        `foto - ${code}.png`,
+        `foto - ${code}.jpg`,
+        `foto_${code}.png`,
+        `foto_${code}.jpg`,
+        `foto-${code}.png.jpg`,
+        `foto-${code}.png.webp`
       ];
+
       if (tried < candidates.length) {
         imgEl.dataset.tried = String(tried + 1);
         imgEl.src = candidates[tried];
       } else {
         imgEl.style.display = 'none';
-        imgEl.nextElementSibling.style.display = 'flex';
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.style.display = 'flex';
+        }
       }
     }
 
@@ -820,7 +833,7 @@
         }
 
         const imgContent = prod.img
-          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="handleImgError(this, '${code}')">
+          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" decoding="async" onerror="handleImgError(this, '${code}')">
              <div class="empty-slot" style="display:none;">
                <span class="plus">+</span>
                <small>Foto #${code}<br>Em breve</small>
@@ -908,5 +921,3 @@
   </script>
 </body>
 </html>
- 
-
