@@ -29,6 +29,7 @@
       --ml-yellow: #ffe600;
       --ml-text: #2d3277;
       --shein-bg: #111111;
+      --shopee-orange: #ee4d2d;
     }
 
     * {
@@ -222,6 +223,12 @@
       border-color: #ffffff;
     }
 
+    .tool-btn.shopee-btn.active, .tool-btn.shopee-btn:hover {
+      background: var(--shopee-orange);
+      color: #ffffff;
+      border-color: var(--shopee-orange);
+    }
+
     /* GRADE DO CATÁLOGO (50 PRODUTOS) */
     .catalog-grid {
       display: grid;
@@ -263,7 +270,7 @@
       pointer-events: none;
     }
 
-    /* SELO DA LOJA (MERCADO LIVRE / SHEIN) */
+    /* SELO DA LOJA (MERCADO LIVRE / SHEIN / SHOPEE) */
     .badge-store {
       position: absolute;
       top: 10px;
@@ -289,6 +296,12 @@
       background: var(--shein-bg);
       color: #ffffff;
       border: 1px solid #ffffff;
+    }
+
+    .badge-store.shopee {
+      background: var(--shopee-orange);
+      color: #ffffff;
+      border: 1px solid #ff856d;
     }
 
     .badge-tag {
@@ -630,12 +643,13 @@
     <!-- BUSCA E FILTROS POR LOJA -->
     <div class="toolbar">
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="🔍 Pesquisar produto, loja (Mercado Livre, SHEIN) ou número (01 a 50)...">
+        <input type="text" id="searchInput" placeholder="🔍 Pesquisar produto, loja (Mercado Livre, SHEIN, Shopee) ou número (01 a 50)...">
       </div>
       <div class="toolbar-btns">
         <button class="tool-btn active" data-store="ALL" onclick="setStoreFilter('ALL', this)">Todos (50)</button>
         <button class="tool-btn ml-btn" data-store="Mercado Livre" onclick="setStoreFilter('Mercado Livre', this)">Mercado Livre</button>
         <button class="tool-btn shein-btn" data-store="SHEIN" onclick="setStoreFilter('SHEIN', this)">SHEIN</button>
+        <button class="tool-btn shopee-btn" data-store="Shopee" onclick="setStoreFilter('Shopee', this)">Shopee</button>
       </div>
     </div>
 
@@ -716,13 +730,15 @@
       { num: 30, store: "SHEIN", name: "Conjunto de Maiô Bikini 2 Peças Preto com Alça Fina", price: "", tag: "Oferta Relâmpago", img: "foto-30.jpg", url: "https://onelink.shein.com/63/6av6h61xjn2k?ismg_ol=DfE4WoNFo1R_01_KOC-C" },
       { num: 31, store: "SHEIN", name: "Conjunto de Maiô Bikini 2 Peças Casual Boêmio Estampa Floral com Amarração", price: "", tag: "Oferta Relâmpago", img: "foto-31.jpg", url: "https://onelink.shein.com/63/6av6l445dra4?ismg_ol=9HjhFEle2cZ_01_KOC-C" },
 
-      // CÓDIGO 32 AO 50 — ESPAÇOS DISPONÍVEIS
-      { num: 32, store: "", name: "", price: "", tag: "", img: "", url: "" },
-      { num: 33, store: "", name: "", price: "", tag: "", img: "", url: "" },
-      { num: 34, store: "", name: "", price: "", tag: "", img: "", url: "" },
-      { num: 35, store: "", name: "", price: "", tag: "", img: "", url: "" },
-      { num: 36, store: "", name: "", price: "", tag: "", img: "", url: "" },
-      { num: 37, store: "", name: "", price: "", tag: "", img: "", url: "" },
+      // CÓDIGO 32 AO 37 — SHOPEE
+      { num: 32, store: "Shopee", name: "Mochila Escolar Feminina Rosa com Chaveiro de Unicórnio DOUDOUXIANG", price: "Alças Acolchoadas", tag: "Mochila", img: "foto-32.jpg", url: "https://s.shopee.com.br/2qWr1Z9yL8" },
+      { num: 33, store: "Shopee", name: "Bolsa Feminina Preta de Ombro e Transversal com Porta-Moedas JAMI JAMI", price: "5 Cores Disponíveis", tag: "Bolsa", img: "foto-33.png", url: "https://s.shopee.com.br/5AulnwGbIJ" },
+      { num: 34, store: "Shopee", name: "Mochila Urbana Preta Reforçada Multibolsos FASHION", price: "Uso Diário / Viagem", tag: "Mochila", img: "foto-34.png", url: "https://s.shopee.com.br/7pvWyswZfJ" },
+      { num: 35, store: "Shopee", name: "Árvore de Natal Verde (420 Galhos 2,10m / 320 Galhos 1,80m)", price: "Envio Imediato", tag: "Natal", img: "foto-35.png", url: "https://s.shopee.com.br/9AQuZQOCAW" },
+      { num: 36, store: "Shopee", name: "Kit 12 Pares de Meias Soquete Cano Curto Variadas", price: "Preto • Cinza • Branco", tag: "Moda", img: "foto-36.png", url: "https://s.shopee.com.br/50bLboLjDZ" },
+      { num: 37, store: "Shopee", name: "Mini Processador de Alimentos Elétrico USB Copo Transparente", price: "Recarregável • Portátil", tag: "Cozinha", img: "foto-37.png", url: "https://s.shopee.com.br/5fr2P3rVEq" },
+
+      // CÓDIGO 38 AO 50 — ESPAÇOS DISPONÍVEIS
       { num: 38, store: "", name: "", price: "", tag: "", img: "", url: "" },
       { num: 39, store: "", name: "", price: "", tag: "", img: "", url: "" },
       { num: 40, store: "", name: "", price: "", tag: "", img: "", url: "" },
@@ -798,6 +814,8 @@
           storeBadgeHtml = `<span class="badge-store ml">Mercado Livre</span>`;
         } else if (prod.store === 'SHEIN') {
           storeBadgeHtml = `<span class="badge-store shein">SHEIN</span>`;
+        } else if (prod.store === 'Shopee') {
+          storeBadgeHtml = `<span class="badge-store shopee">Shopee</span>`;
         }
 
         const imgContent = prod.img
