@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -659,7 +660,7 @@
 
   <footer class="catalog-footer">
     <p>
-      <strong>Achadinhos Carlamitertech</strong> • Siga no Instagram 
+      <strong>Achadinhos Carlamitertech</strong> • Siga no Instagram
       <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener">@carlamitertech</a>
     </p>
     <button type="button" class="terms-trigger" onclick="openTermsModal()">
@@ -763,42 +764,23 @@
       renderCatalog();
     }
 
-    function buildImageCandidates(code, currentSrc) {
-      const numStr = String(parseInt(code, 10));
-      const bases = [`foto-${code}`, `foto-${numStr}`, `Foto-${code}`, `FOTO-${code}`];
-      const exts = ['png', 'jpg', 'jpeg', 'webp', 'PNG', 'JPG', 'JPEG', 'WEBP'];
-      const folders = ['', './', 'img/', 'images/', 'fotos/', 'assets/'];
-
-      const list = [];
-      folders.forEach(folder => {
-        bases.forEach(base => {
-          exts.forEach(ext => {
-            list.push(`${folder}${base}.${ext}`);
-          });
-        });
-      });
-
-      // Remove duplicatas e a URL atual que já falhou
-      return [...new Set(list)].filter(item => item !== currentSrc);
-    }
-
     function handleImgError(imgEl, code) {
-      if (!imgEl.dataset.candidates) {
-        imgEl.dataset.candidates = JSON.stringify(buildImageCandidates(code, imgEl.getAttribute('src')));
-        imgEl.dataset.idx = "0";
-      }
-
-      const candidates = JSON.parse(imgEl.dataset.candidates);
-      const idx = parseInt(imgEl.dataset.idx, 10);
-
-      if (idx < candidates.length) {
-        imgEl.dataset.idx = String(idx + 1);
-        imgEl.src = candidates[idx];
+      const tried = parseInt(imgEl.dataset.tried || "0", 10);
+      const ext = imgEl.src.split('.').pop().split('?')[0];
+      const candidates = [
+        `foto - ${code}.${ext}`,
+        `foto-${code}.${ext.toUpperCase()}`,
+        `Foto-${code}.${ext}`,
+        `foto-${code}.jpg`,
+        `foto-${code}.png`,
+        `foto-${code}.webp`
+      ];
+      if (tried < candidates.length) {
+        imgEl.dataset.tried = String(tried + 1);
+        imgEl.src = candidates[tried];
       } else {
         imgEl.style.display = 'none';
-        if (imgEl.nextElementSibling) {
-          imgEl.nextElementSibling.style.display = 'flex';
-        }
+        imgEl.nextElementSibling.style.display = 'flex';
       }
     }
 
@@ -838,7 +820,7 @@
         }
 
         const imgContent = prod.img
-          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="eager" onerror="handleImgError(this, '${code}')">
+          ? `<img src="${prod.img}" alt="${prod.name || 'Achadinho ' + code}" loading="lazy" onerror="handleImgError(this, '${code}')">
              <div class="empty-slot" style="display:none;">
                <span class="plus">+</span>
                <small>Foto #${code}<br>Em breve</small>
@@ -926,4 +908,5 @@
   </script>
 </body>
 </html>
+ 
 
